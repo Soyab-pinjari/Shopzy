@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { login } from "../services/authService";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -12,8 +13,8 @@ const Login = () => {
 
   const [error, setError] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [confirmVisible, setConfirmVisible] = useState(false);
-
+  // const [confirmVisible, setConfirmVisible] = useState(false);
+const navigate = useNavigate();
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,7 +22,7 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
     setError("");
 
@@ -30,8 +31,8 @@ const Login = () => {
       return;
     }
 
-    if (formData.password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
@@ -39,9 +40,23 @@ const Login = () => {
       setError("Passwords do not match.");
       return;
     }
+try {
+  const response = await login({
+   email: formData.email,
+   password: formData.password,
+ });
+ if(response){
+  localStorage.setItem("token",response.token);
+    localStorage.setItem("user", JSON.stringify(response.user));
 
-    console.log("Login Data:", formData);
-    alert("Login form submitted!");
+  localStorage.setItem("userId", response.user.id);
+ }
+ console.log(response);
+ navigate('/');
+} catch (error) {
+  setError(error.response?.data?.message||"Login failed")
+}
+
   };
 
   const inputClass =
@@ -132,7 +147,7 @@ const Login = () => {
               <div className="relative">
 
                 <input
-                  type={confirmVisible ? "text" : "password"}
+                  type="password"
                   name="confirmPassword"
                   placeholder="Confirm your password"
                   value={formData.confirmPassword}

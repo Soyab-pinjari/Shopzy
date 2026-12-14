@@ -1,10 +1,19 @@
 
-import { Link } from "react-router";
-import { ShoppingCart, Menu, X, User } from "lucide-react";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import {
+  ShoppingCart,
+  Menu,
+  X,
+  User,
+  LogOut,
+} from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  const navigate = useNavigate();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -13,12 +22,36 @@ export default function Navbar() {
     { name: "About", path: "/about" },
   ];
 
+  // Check logged-in user
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+
+    if (storedUser) {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch {
+        setUser(null);
+      }
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("userId");
+
+    setUser(null);
+    setMenuOpen(false);
+
+    navigate("/login");
+  };
+
   return (
-    
     <nav className="bg-secondary text-white shadow-lg relative z-50">
 
       <div className="max-w-8xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between">
 
+        
         <Link to="/" className="text-3xl font-extrabold tracking-tight">
           Shop<span className="text-primary">zy</span>
         </Link>
@@ -35,43 +68,55 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-
-    
         <div className="hidden md:flex items-center gap-5">
 
-          <Link
-            to="/login"
-            className="hover:text-primary transition-colors"
-          >
-            Login
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
+                <User size={22} />
+                <span>{user.username}</span>
+              </Link>
 
-          <Link
-            to="/register"
-            c className="hover:text-primary transition-colors"
-          >
-            Register
-          </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
+                <LogOut size={20} />
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="hover:text-primary transition-colors"
+              >
+                Login
+              </Link>
 
+              <Link
+                to="/register"
+                className="hover:text-primary transition-colors"
+              >
+                Register
+              </Link>
+            </>
+          )}
+
+         
           <Link to="/cart" className="relative hover:text-primary transition">
             <ShoppingCart size={25} />
-
-            {/* <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-             
-            </span> */}
           </Link>
 
         </div>
 
-        {/* Mobile Right Side */}
         <div className="flex md:hidden items-center gap-5">
 
           <Link to="/cart" className="relative">
             <ShoppingCart size={24} />
-
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-              0
-            </span>
           </Link>
 
           <button
@@ -110,21 +155,44 @@ export default function Navbar() {
 
           <hr className="border-gray-600" />
 
-          <Link
-            to="/login"
-            onClick={() => setMenuOpen(false)}
-            className="bg-primary text-white text-center py-2.5 rounded-lg font-semibold"
-          >
-            Login
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/profile"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2 hover:text-primary"
+              >
+                <User size={20} />
+                {user.username}
+              </Link>
 
-          <Link
-            to="/register"
-            onClick={() => setMenuOpen(false)}
-            className="bg-primary text-white text-center py-2.5 rounded-lg font-semibold"
-          >
-            Register
-          </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 text-left hover:text-primary"
+              >
+                <LogOut size={20} />
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="bg-primary text-white text-center py-2.5 rounded-lg font-semibold"
+              >
+                Login
+              </Link>
+
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+                className="bg-primary text-white text-center py-2.5 rounded-lg font-semibold"
+              >
+                Register
+              </Link>
+            </>
+          )}
 
         </ul>
       </div>

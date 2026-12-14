@@ -1,11 +1,13 @@
 
 import { useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { register } from "../services/authService";
 
 const Registration = () => {
   const [formData, setFormData] = useState({
-    name: "",
+    username: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -13,7 +15,7 @@ const Registration = () => {
 
   const [error, setError] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
-
+const navigate = useNavigate();
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,7 +23,7 @@ const Registration = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit =async (e) => {
     e.preventDefault();
     setError("");
 
@@ -30,8 +32,8 @@ const Registration = () => {
       return;
     }
 
-    if (formData.password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
@@ -39,9 +41,20 @@ const Registration = () => {
       setError("Passwords do not match.");
       return;
     }
+    try {
+       const response = await register({
+  username: formData.username,
+  email: formData.email,
+  password: formData.password,
+});
+ console.log(response);
 
-    console.log("Registration Data:", formData);
-    alert("Registration form submitted!");
+    navigate('/login');
+    } catch (error) {
+      console.log("registraion error",error);
+  setError(error.response?.data?.message||"Registration failed")
+    }
+  
   };
 
   const inputClass =
@@ -85,9 +98,9 @@ const Registration = () => {
 
               <input
                 type="text"
-                name="name"
+                name="username"
                 placeholder="Enter your full name"
-                value={formData.name}
+                value={formData.username}
                 onChange={handleChange}
                 className={inputClass}
               />
@@ -141,7 +154,7 @@ const Registration = () => {
               </label>
 
               <input
-                type={passwordVisible ? "text" : "password"}
+                type="password"
                 name="confirmPassword"
                 placeholder="Confirm your password"
                 value={formData.confirmPassword}
