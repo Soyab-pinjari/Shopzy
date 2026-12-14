@@ -17,14 +17,12 @@ export default function Navbar() {
     
     <nav className="bg-secondary text-white shadow-lg relative z-50">
 
-      <div className="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-8xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between">
 
-        {/* Logo */}
         <Link to="/" className="text-3xl font-extrabold tracking-tight">
           Shop<span className="text-primary">zy</span>
         </Link>
 
-        {/* Desktop Navigation */}
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.name}>
@@ -38,7 +36,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right Side Buttons */}
+    
         <div className="hidden md:flex items-center gap-5">
 
           <Link
@@ -58,9 +56,9 @@ export default function Navbar() {
           <Link to="/cart" className="relative hover:text-primary transition">
             <ShoppingCart size={25} />
 
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-              0
-            </span>
+            {/* <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+             
+            </span> */}
           </Link>
 
         </div>

@@ -4,6 +4,9 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import Layout from './Layout'
+import { Route, Routes } from 'react-router'
+import Registration from './Pages/Registration'
+import Login from './Pages/Login'
 
 function App() {
   return (
@@ -27,8 +30,13 @@ function App() {
 
     // </div>
     <>
-    
-    <Layout/>
+    <Routes>
+     <Route path='/' element={<Layout/>}></Route>
+      <Route path='/register' element={<Registration/>}>
+      </Route>
+      <Route path='/login' element={<Login/>}></Route>
+    </Routes>
+
     </>
   );
 }
