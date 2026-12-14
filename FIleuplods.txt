@@ -1,0 +1,94 @@
+
+const multer = require("multer");
+const path = require("path");
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+
+  filename: (req, file, cb) => {
+    const uniqueName =
+      Date.now() + "-" + Math.round(Math.random() * 1e9);
+
+    cb(null, uniqueName + path.extname(file.originalname));
+  },
+});
+
+const fileFilter = (req, file, cb) => {
+  if (file.mimetype.startsWith("image/")) {
+    cb(null, true);
+  } else {
+    cb(new Error("Only image files are allowed"), false);
+  }
+};
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+});
+
+module.exports = upload;
+
+
+
+
+server.js
+
+const express = require("express");
+const path = require("path");
+
+const app = express();
+
+app.use(express.json());
+
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
+
+
+
+controller
+
+const createProduct = async (req, res) => {
+  try {
+    const { name, description, price, stock, category } = req.body;
+
+    const images = req.files.map(
+      (file) => `/uploads/${file.filename}`
+    );
+
+    const product = await Product.create({
+      name,
+      description,
+      price,
+      stock,
+      category,
+      images,
+    });
+
+    res.status(201).json({
+      success: true,
+      product,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+
+route
+
+
+router.post(
+  "/create",
+  upload.array("images", 5),
+  createProduct
+);
