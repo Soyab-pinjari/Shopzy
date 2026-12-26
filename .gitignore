@@ -1,7 +1,8 @@
 
 # Dependencies
 node_modules/
-
+createAdmin.js
+uploads/
 # Environment variables
 .env
 .env.*

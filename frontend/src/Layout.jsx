@@ -1,6 +1,8 @@
 import Footer from "./Components/Footer";
 import Navbar from "./Components/Navbar";
 import Home from "./Pages/Home";
+import ProductAdd from "./Pages/ProductAdd";
+
 
 export default function Layout(){
     return(
@@ -8,6 +10,7 @@ export default function Layout(){
         <Navbar/>
         <Home/>
         <Footer/>
+    
         </>
     )
 }

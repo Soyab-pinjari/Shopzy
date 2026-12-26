@@ -7,6 +7,7 @@ import Layout from './Layout'
 import { Route, Routes } from 'react-router'
 import Registration from './Pages/Registration'
 import Login from './Pages/Login'
+import ProductAdd from './Pages/ProductAdd'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
       <Route path='/register' element={<Registration/>}>
       </Route>
       <Route path='/login' element={<Login/>}></Route>
+      <Route path='/product' element={<ProductAdd/>}></Route>
     </Routes>
 
     </>
