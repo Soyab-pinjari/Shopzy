@@ -1,7 +1,12 @@
-import api from "../api/api";
+import api from "../../api/api";
 
+const token = localStorage.getItem("token");
 export const createProduct = async(productData)=>{
- const response = await api.post("/product/create",productData);
+ const response = await api.post("/product/create",productData,{
+    headers:{
+        Authorization:`Bearer ${token}`
+    }
+ });
  return response.data;
 }
 

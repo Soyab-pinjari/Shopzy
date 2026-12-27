@@ -3,7 +3,7 @@ const Product = require('../model/Product');
 
 const CreateProduct = async (req, res) => {
     try {
-        const { name, price, description, category } = req.body;
+        const { name, price,brand,stock, description, category } = req.body;
 
         const images = req.files?.map(
             (file) => `/uploads/${file.filename}`
@@ -12,6 +12,8 @@ const CreateProduct = async (req, res) => {
         const product = await Product.create({
             name,
             price,
+            stock,
+            brand,
             description,
             category,
             images
@@ -44,7 +46,6 @@ const showProducts = async (req, res) => {
                 $options: "i"
             };
         }
-
         if (category) {
             filter.category = category;
         }

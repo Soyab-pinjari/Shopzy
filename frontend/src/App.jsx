@@ -7,7 +7,10 @@ import Layout from './Layout'
 import { Route, Routes } from 'react-router'
 import Registration from './Pages/Registration'
 import Login from './Pages/Login'
-import ProductAdd from './Pages/ProductAdd'
+import ProductAdd from './admin/Pages/ProductAdd'
+// import { AllProducts, OrdersPage, UsersPage } from './Pages/AdminPages'
+import AdminLayout from './admin/AdminLayout'
+import Dashboard from './admin/Pages/Dashboard'
 
 function App() {
   return (
@@ -31,7 +34,31 @@ function App() {
 
     // </div>
     <>
-    <Routes>
+                <Routes>
+                {/* Admin Routes */}
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<Dashboard />} />
+
+                    <Route
+                        path="create-product"
+                        element={<ProductAdd />}
+                    />
+
+                    {/* <Route path="products" element={<AllProducts />} />
+
+                    <Route path="users" element={<UsersPage />} />
+
+                    <Route path="orders" element={<OrdersPage />} /> */}
+
+                    {/* <Route path="categories" element={<CategoriesPage />} />
+
+                    <Route path="settings" element={<SettingsPage />} /> */}
+                </Route>
+
+                {/* Other application routes */}
+                <Route path="*" element={<div>Page Not Found</div>} />
+      
+
      <Route path='/' element={<Layout/>}></Route>
       <Route path='/register' element={<Registration/>}>
       </Route>

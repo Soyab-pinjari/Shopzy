@@ -73,7 +73,7 @@ export default function Navbar() {
           {user ? (
             <>
               <Link
-                to="/profile"
+                to="/admin"
                 className="flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <User size={22} />

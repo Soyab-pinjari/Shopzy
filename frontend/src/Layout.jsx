@@ -1,7 +1,7 @@
 import Footer from "./Components/Footer";
 import Navbar from "./Components/Navbar";
 import Home from "./Pages/Home";
-import ProductAdd from "./Pages/ProductAdd";
+import ProductAdd from "./admin/Pages/ProductAdd";
 
 
 export default function Layout(){
