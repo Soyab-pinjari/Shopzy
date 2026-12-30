@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+// import { useState } from 'react'
+// import heroImg from './assets/hero.png'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
 import './App.css'
 import Layout from './Layout'
 import { Route, Routes } from 'react-router'
@@ -11,6 +11,7 @@ import ProductAdd from './admin/Pages/ProductAdd'
 // import { AllProducts, OrdersPage, UsersPage } from './Pages/AdminPages'
 import AdminLayout from './admin/AdminLayout'
 import Dashboard from './admin/Pages/Dashboard'
+import AllProducts from './admin/Pages/AllProducts'
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
                         path="create-product"
                         element={<ProductAdd />}
                     />
+                    <Route path='products' element={<AllProducts/>}/>
 
                     {/* <Route path="products" element={<AllProducts />} />
 

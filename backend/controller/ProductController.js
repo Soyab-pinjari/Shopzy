@@ -1,36 +1,38 @@
 
 const Product = require('../model/Product');
-
 const CreateProduct = async (req, res) => {
-    try {
-        const { name, price,brand,stock, description, category } = req.body;
+  try {
+    console.log("FILES:", req.files);
+    console.log("BODY:", req.body);
 
-        const images = req.files?.map(
-            (file) => `/uploads/${file.filename}`
-        ) || [];
+    const { name, price, brand, stock, description, category } = req.body;
 
-        const product = await Product.create({
-            name,
-            price,
-            stock,
-            brand,
-            description,
-            category,
-            images
-        });
+    const images = req.files?.map(
+      (file) => `/uploads/${file.filename}`
+    ) || [];
 
-        res.status(201).json({
-            success: true,
-            message: "Product created successfully",
-            product
-        });
+    const product = await Product.create({
+      name,
+      price,
+      stock,
+      brand,
+      description,
+      category,
+      images
+    });
 
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
+    res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      product
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
 };
 
 

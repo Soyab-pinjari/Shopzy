@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+
 import { register } from "../services/authService";
 
 const Registration = () => {

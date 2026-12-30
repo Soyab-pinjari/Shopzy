@@ -82,15 +82,16 @@ export default function ProductAdd() {
         images.forEach((image) => {
             formdata.append("images", image);
         });
+       
 
         try {
             setLoading(true);
-
+            
             const response = await createProduct(formdata);
-
+            
             console.log(response);
             alert("Product created successfully!");
-
+            
             setFormData({
                 name: "",
                 price: "",
@@ -99,7 +100,6 @@ export default function ProductAdd() {
                 stock:"",
                 description: ""
             });
-
             setImages([]);
 
         } catch (error) {

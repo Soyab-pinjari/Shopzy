@@ -7,7 +7,7 @@ import {
     Users,
     ShoppingBag,
     Tags,
-    Settings,
+    // Settings,
     Store,
     X,
     LogOut
